@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "StudyBlock": {
+      "title": "StudyBlock",
+      "description": "Bloque o sesión de estudio planificada por el estudiante.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Título del tema o tarea de estudio." },
+        "subject": { "type": "string", "description": "Materia o asignatura." },
+        "dayOfWeek": { "type": "integer", "description": "Día de la semana (1=Lunes a 7=Domingo)." },
+        "startTime": { "type": "string", "description": "Hora de inicio en formato HH:mm." },
+        "durationMinutes": { "type": "integer", "description": "Duración planificada en minutos." },
+        "completed": { "type": "boolean", "description": "Indica si la sesión fue completada." },
+        "focusMinutesLogged": { "type": "integer", "description": "Minutos reales de enfoque registrados." },
+        "priority": { "type": "string", "enum": ["ALTA", "MEDIA", "BAJA"], "description": "Prioridad del bloque." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Fecha de creación (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Última actualización (FieldValue.serverTimestamp())." }
+      },
+      "required": ["title", "subject", "dayOfWeek", "startTime", "durationMinutes", "completed", "focusMinutesLogged", "priority", "createdAt", "updatedAt"]
+    },
+    "ExamDeck": {
+      "title": "ExamDeck",
+      "description": "Examen o cuestionario personalizado creado por el estudiante.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Título del examen." },
+        "subject": { "type": "string", "description": "Materia del examen." },
+        "durationMinutes": { "type": "integer", "description": "Duración del examen en minutos." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Fecha de creación (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Última actualización (FieldValue.serverTimestamp())." }
+      },
+      "required": ["title", "subject", "durationMinutes", "createdAt", "updatedAt"]
+    },
+    "ExamQuestion": {
+      "title": "ExamQuestion",
+      "description": "Pregunta de opción múltiple perteneciente a un ExamDeck.",
+      "type": "object",
+      "properties": {
+        "prompt": { "type": "string", "description": "Enunciado de la pregunta." },
+        "options": { "type": "array", "description": "Lista de 2 a 4 opciones de respuesta." },
+        "correctIndex": { "type": "integer", "description": "Índice de la respuesta correcta (0..3)." },
+        "explanation": { "type": "string", "description": "Explicación breve de la respuesta." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Fecha de creación (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Última actualización (FieldValue.serverTimestamp())." }
+      },
+      "required": ["prompt", "options", "correctIndex", "explanation", "createdAt", "updatedAt"]
+    },
+    "ExamAttempt": {
+      "title": "ExamAttempt",
+      "description": "Resultado guardado de un simulacro de examen completado.",
+      "type": "object",
+      "properties": {
+        "deckTitle": { "type": "string", "description": "Nombre del examen realizado." },
+        "subject": { "type": "string", "description": "Materia evaluada." },
+        "score": { "type": "integer", "description": "Cantidad de aciertos." },
+        "totalQuestions": { "type": "integer", "description": "Total de preguntas." },
+        "elapsedSeconds": { "type": "integer", "description": "Tiempo empleado en segundos." },
+        "passed": { "type": "boolean", "description": "Si aprobó el examen (>= 60%)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Fecha del intento (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Fecha de registro (FieldValue.serverTimestamp())." }
+      },
+      "required": ["deckTitle", "subject", "score", "totalQuestions", "elapsedSeconds", "passed", "createdAt", "updatedAt"]
+    },
+    "WordSearchScore": {
+      "title": "WordSearchScore",
+      "description": "Puntuación obtenida al completar una sopa de letras académica.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "description": "Categoría o paquete jugado." },
+        "wordsFound": { "type": "integer", "description": "Palabras encontradas." },
+        "totalWords": { "type": "integer", "description": "Total de palabras." },
+        "elapsedSeconds": { "type": "integer", "description": "Tiempo en segundos." },
+        "hintsUsed": { "type": "integer", "description": "Pistas usadas." },
+        "scorePoints": { "type": "integer", "description": "Puntos obtenidos." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Fecha de juego (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Fecha de registro (FieldValue.serverTimestamp())." }
+      },
+      "required": ["category", "wordsFound", "totalWords", "elapsedSeconds", "hintsUsed", "scorePoints", "createdAt", "updatedAt"]
+    },
+    "CustomWordPack": {
+      "title": "CustomWordPack",
+      "description": "Lista personalizada de palabras de estudio para jugar en la sopa de letras.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Nombre de la lista de vocabulario." },
+        "words": { "type": "array", "description": "Entre 3 y 12 palabras." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Fecha de creación (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Última actualización (FieldValue.serverTimestamp())." }
+      },
+      "required": ["title", "words", "createdAt", "updatedAt"]
+    },
+    "WordSearchStreak": {
+      "title": "WordSearchStreak",
+      "description": "Configuración y conteo de rachas ganadas en la sopa de letras.",
+      "type": "object",
+      "properties": {
+        "streakEnabled": { "type": "boolean", "description": "Indica si el modo rachas está activado." },
+        "currentStreak": { "type": "integer", "description": "Racha actual de victorias consecutivas." },
+        "bestStreak": { "type": "integer", "description": "Mejor racha histórica." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Fecha de creación (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Última actualización (FieldValue.serverTimestamp())." }
+      },
+      "required": ["streakEnabled", "currentStreak", "bestStreak", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/studyBlocks/{blockId}": {
+      "schema": { "$ref": "#/entities/StudyBlock" },
+      "description": "Bloques de estudio personales del usuario."
+    },
+    "/users/{userId}/examDecks/{deckId}": {
+      "schema": { "$ref": "#/entities/ExamDeck" },
+      "description": "Exámenes personalizados del usuario."
+    },
+    "/users/{userId}/examDecks/{deckId}/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/ExamQuestion" },
+      "description": "Preguntas pertenecientes a un examen personalizado."
+    },
+    "/users/{userId}/examAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/ExamAttempt" },
+      "description": "Historial de resultados de exámenes del usuario."
+    },
+    "/users/{userId}/wordSearchScores/{scoreId}": {
+      "schema": { "$ref": "#/entities/WordSearchScore" },
+      "description": "Puntuaciones del juego Sopa de Letras del usuario."
+    },
+    "/users/{userId}/customWordPacks/{packId}": {
+      "schema": { "$ref": "#/entities/CustomWordPack" },
+      "description": "Paquetes de palabras personalizados para la sopa de letras."
+    },
+    "/users/{userId}/gameStats/{statId}": {
+      "schema": { "$ref": "#/entities/WordSearchStreak" },
+      "description": "Estadísticas y rachas activadas del juego Sopa de Letras."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Brainnstudian",
+  "description": "Aplicación educativa para estudiantes con simulador de exámenes, organizador de tiempos de estudio y juego de sopa de letras.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

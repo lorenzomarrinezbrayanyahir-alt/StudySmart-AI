@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Brainnstudian</string>
+    <string name="nav_planner">Estudio</string>
+    <string name="nav_exams">Exámenes</string>
+    <string name="nav_wordsearch">Sopa de Letras</string>
+    <string name="sign_in_google">Iniciar sesión con Google</string>
+    <string name="sign_out">Cerrar sesión</string>
+    <string name="share_app">Compartir enlace</string>
+    <string name="share_url" translatable="false">https://ais-pre-umffojikwlxcd6d37zlra7-929855034978.us-east1.run.app</string>
+    <string name="auth_subtitle">Organiza tus horarios, practica exámenes y entrena tu mente jugando.</string>
+</resources>
